@@ -1,0 +1,28 @@
+
+.auth-success {
+  background: #ecfdf3;
+  border: 1px solid #b7ebca;
+  color: #187744;
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.auth-form-panel .auth-heading {
+  margin-bottom: 27px;
+}
+
+.auth-form-panel .auth-field {
+  margin-bottom: 19px;
+}
+
+.auth-form-panel .auth-submit {
+  margin-top: 25px;
+}
+
+@media (max-width: 480px) {
+  .auth-form-panel .auth-heading {
+    margin-bottom: 25px;
+  }
+}

@@ -1,8 +1,17 @@
 
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Eye, EyeOff, LockKeyhole, Mail } from "lucide-react";
+import {
+  Eye,
+  EyeOff,
+  LockKeyhole,
+  Mail,
+  ArrowRight,
+  CheckCircle2,
+  Sparkles
+} from "lucide-react";
 import { useAuth } from "../context/AuthContext";
+import "./Login.css";
 
 const Login = () => {
   const [email, setEmail] = useState("");
@@ -34,121 +43,148 @@ const Login = () => {
   };
 
   return (
-    <main className="dev-login-page">
+    <main className="auth-page">
+      <div className="auth-layout">
 
-      <div className="dev-login-container">
-
-        <header className="dev-login-header">
-          <div className="dev-logo">TF</div>
-
-          <div>
-            <h1>TaskFlow</h1>
-            <span>Personal workspace</span>
-          </div>
-        </header>
-
-        <section className="dev-login-content">
-
-          <div className="dev-login-heading">
-            <span className="dev-overline">ACCOUNT ACCESS</span>
-            <h2>Sign in</h2>
-            <p>Enter your account details to continue.</p>
+        <section className="auth-brand-panel">
+          <div className="auth-brand">
+            <div className="auth-brand-icon">TF</div>
+            <span>AI TaskFlow</span>
           </div>
 
-          {error && (
-            <div className="dev-login-error" role="alert">
-              {error}
-            </div>
-          )}
+          <div className="auth-brand-content">
+            <span className="auth-eyebrow">
+              <Sparkles size={15} /> YOUR WORKSPACE, SIMPLIFIED
+            </span>
 
-          <form onSubmit={handleSubmit}>
+            <h1>
+              Make room for
+              <span> meaningful work.</span>
+            </h1>
 
-            <div className="dev-field">
+            <p>
+              Bring your tasks, ideas and daily priorities together.
+              Stay organised and keep moving forward.
+            </p>
 
-              <label htmlFor="login-email">
-                Email address
-              </label>
-
-              <div className="dev-input-box">
-                <Mail size={17} />
-
-                <input
-                  id="login-email"
-                  type="email"
-                  placeholder="you@example.com"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  autoComplete="email"
-                  required
-                />
+            <div className="auth-benefits">
+              <div>
+                <CheckCircle2 size={19} />
+                <span>Keep all your tasks organised</span>
               </div>
-
-            </div>
-
-            <div className="dev-field">
-
-              <div className="dev-password-label">
-                <label htmlFor="login-password">
-                  Password
-                </label>
+              <div>
+                <CheckCircle2 size={19} />
+                <span>Track progress in one place</span>
               </div>
-
-              <div className="dev-input-box">
-                <LockKeyhole size={17} />
-
-                <input
-                  id="login-password"
-                  type={showPassword ? "text" : "password"}
-                  placeholder="Enter your password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  autoComplete="current-password"
-                  required
-                />
-
-                <button
-                  type="button"
-                  className="dev-password-toggle"
-                  onClick={() =>
-                    setShowPassword((previous) => !previous)
-                  }
-                  aria-label={
-                    showPassword ? "Hide password" : "Show password"
-                  }
-                >
-                  {showPassword
-                    ? <EyeOff size={17} />
-                    : <Eye size={17} />
-                  }
-                </button>
+              <div>
+                <CheckCircle2 size={19} />
+                <span>Get a little help from AI</span>
               </div>
-
             </div>
-
-            <button
-              type="submit"
-              className="dev-submit-button"
-              disabled={loading}
-            >
-              {loading ? "Signing in..." : "Sign in"}
-            </button>
-
-          </form>
-
-          <div className="dev-register-link">
-            New to TaskFlow?
-            <Link to="/register">Create an account</Link>
           </div>
 
+          <div className="auth-brand-footer">
+            A clearer way to manage your day.
+          </div>
         </section>
 
-        <footer className="dev-login-footer">
-          <span>AI TaskFlow</span>
-          <span>Secure account access</span>
-        </footer>
+        <section className="auth-form-panel">
+          <div className="auth-mobile-brand">
+            <div className="auth-brand-icon">TF</div>
+            <span>AI TaskFlow</span>
+          </div>
+
+          <div className="auth-form-wrapper">
+
+            <div className="auth-heading">
+              <span className="auth-overline">WELCOME BACK</span>
+              <h2>Sign in to your account</h2>
+              <p>Enter your details to access your workspace.</p>
+            </div>
+
+            {error && (
+              <div className="auth-error" role="alert">
+                {error}
+              </div>
+            )}
+
+            <form onSubmit={handleSubmit}>
+              <div className="auth-field">
+                <label htmlFor="login-email">Email address</label>
+
+                <div className="auth-input-wrapper">
+                  <Mail size={18} />
+
+                  <input
+                    id="login-email"
+                    type="email"
+                    placeholder="you@example.com"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    autoComplete="email"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div className="auth-field">
+                <label htmlFor="login-password">Password</label>
+
+                <div className="auth-input-wrapper">
+                  <LockKeyhole size={18} />
+
+                  <input
+                    id="login-password"
+                    type={showPassword ? "text" : "password"}
+                    placeholder="Enter your password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    autoComplete="current-password"
+                    required
+                  />
+
+                  <button
+                    type="button"
+                    className="auth-password-toggle"
+                    onClick={() =>
+                      setShowPassword((previous) => !previous)
+                    }
+                    aria-label={
+                      showPassword ? "Hide password" : "Show password"
+                    }
+                  >
+                    {showPassword
+                      ? <EyeOff size={18} />
+                      : <Eye size={18} />
+                    }
+                  </button>
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                className="auth-submit"
+                disabled={loading}
+              >
+                <span>{loading ? "Signing in..." : "Sign in"}</span>
+                {!loading && <ArrowRight size={18} />}
+              </button>
+            </form>
+
+            <div className="auth-register">
+              Don't have an account?
+              <Link to="/register">Create an account</Link>
+            </div>
+
+          </div>
+
+          <footer className="auth-form-footer">
+            <span>© 2026 AI TaskFlow</span>
+            <span>Organise. Focus. Achieve.</span>
+          </footer>
+        </section>
 
       </div>
-
     </main>
   );
 };
